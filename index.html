@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>N4UJ en Rivals</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1c20;--ink:#eceef2;--hit:#ffe14a;--soft:#9a9fab;--line:#363941;--panel:#25272c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+main{max-width:1080px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px 20px;display:grid;gap:32px}
+@media(min-width:900px){main{grid-template-columns:340px 1fr;gap:48px;padding-top:56px}.consejos,footer{grid-column:1/-1}}
+h1,dd,h2{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900}
+h1{font-size:clamp(72px,22vw,140px);line-height:.82;overflow-wrap:anywhere}
+.bio{color:var(--soft);margin-top:16px;font-size:19px}
+nav{display:grid;gap:12px;margin-top:28px}
+button,.btn{font:600 17px Barlow,system-ui,sans-serif;padding:14px 24px;border:1px solid #4a4e58;border-radius:14px;background:#32353c;color:var(--ink);text-align:center;text-decoration:none;cursor:pointer;transition:background .15s,transform .1s}
+button:hover,.btn:hover{background:#40444d}
+button:active,.btn:active{transform:scale(.97)}
+button:disabled{opacity:.5;pointer-events:none}
+.p{background:#101114;border-color:#50545f}
+.p:hover{background:#1c1e23}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px}
+.btn svg{width:22px;height:22px;flex:none}
+.dc{background:#5865f2;border-color:#5865f2;color:#fff}
+.dc:hover{background:#4752c4}
+.yt{background:#f00;border-color:#f00;color:#fff}
+.yt:hover{background:#cc0000}
+:focus-visible{outline:3px solid var(--hit);outline-offset:3px}
+#game{position:relative;height:clamp(360px,64vh,580px);border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+#cv{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font:900 26px 'Big Shoulders Display',Impact,sans-serif;pointer-events:none;color:#14161c;text-shadow:0 0 6px #fff}
+#ov{position:absolute;inset:0;background:rgba(27,28,32,.9);display:grid;place-content:center;gap:12px;text-align:center;padding:20px}
+#ov[hidden]{display:none}
+#ov h2{font-size:52px;line-height:1}#ov p{color:var(--soft)}
+#joy,.mb{display:none;position:absolute;border-radius:50%;border:2px solid #fff9;background:#14161c99;touch-action:none;color:#fff;font:600 13px Barlow,sans-serif;padding:0}
+#joy{left:18px;bottom:18px;width:112px;height:112px}
+#joy i{position:absolute;left:34px;top:34px;width:40px;height:40px;border-radius:50%;background:var(--hit);pointer-events:none}
+.mb{width:62px;height:62px}
+#fue{right:16px;bottom:16px;width:86px;height:86px;font-size:15px;background:#8b1d1d}
+#sal{right:112px;bottom:34px}#sld{right:22px;bottom:116px}
+#mira{display:none;position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;pointer-events:none;background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat;filter:drop-shadow(0 0 2px #000)}
+.jugando #mira{display:block}
+#pista{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:14px;color:#fff;text-shadow:0 0 4px #000;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.chip{padding:7px 15px;font-size:14px;border-radius:999px;background:#2b2e34}
+.chip[aria-pressed=true]{background:#e9ebf0;border-color:#e9ebf0;color:#17181c}
+@media(pointer:coarse){.jugando #joy,.jugando .mb{display:block}}
+input{font:600 18px Barlow,sans-serif;padding:13px;background:var(--bg);color:var(--ink);border:1px solid #4a4e58;border-radius:12px;text-align:center;width:100%}
+.rg{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--ink)!important;font:900 28px 'Big Shoulders Display',Impact,sans-serif}
+.rank h2{font-size:38px;margin:26px 0 6px}.rank small{color:var(--soft)}
+#rangos{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 4px;font-size:14px;color:var(--soft)}
+#rangos span{display:flex;align-items:center;gap:5px}
+svg.ic{width:22px;height:26px;flex:none}
+ol{list-style:none;counter-reset:n}
+ol li{counter-increment:n;display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+ol li::before{content:counter(n);color:var(--hit);font:900 24px 'Big Shoulders Display',Impact,sans-serif;width:26px}
+ol li b{margin-left:auto;font:900 24px 'Big Shoulders Display',Impact,sans-serif}
+.num{position:absolute;font:900 28px 'Big Shoulders Display',Impact,sans-serif;pointer-events:none;text-shadow:0 0 4px #fff,0 0 2px #fff;animation:up .8s forwards}
+@keyframes up{to{transform:translateY(-42px);opacity:0}}
+.hm{position:fixed;width:30px;height:30px;margin:-15px;pointer-events:none;animation:hm .35s forwards;z-index:9}
+.hm::before,.hm::after{content:"";position:absolute;left:14px;top:0;width:2px;height:30px;transform:rotate(45deg);background:#ff2d2d}
+.hm::after{transform:rotate(-45deg)}
+@keyframes hm{from{scale:1.4}to{opacity:0;scale:.8}}
+.consejos h2{font-size:44px}.consejos>p{color:var(--soft);margin:4px 0 16px}
+.tips{list-style:none;counter-reset:t;display:grid;gap:12px}
+@media(min-width:700px){.tips{grid-template-columns:1fr 1fr}}
+.tips li{counter-increment:t;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 66px}
+.tips li::before{content:counter(t,decimal-leading-zero);position:absolute;left:18px;top:12px;font:900 32px 'Big Shoulders Display',Impact,sans-serif;color:#6b707c}
+.tips b{display:block;font-size:18px;margin-bottom:2px}
+.tips span{color:var(--soft);font-size:15.5px;line-height:1.45}
+footer{color:var(--soft);font-size:14px;padding:10px 0 calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1 id="nick"></h1>
+    <p class="bio" id="bio"></p>
+    <nav>
+      <a class="btn dc" href="https://discord.gg/V5VsYN2BQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Únete a mi servidor de Discord</a>
+      <a class="btn yt" id="yt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Ver canal de YouTube</a>
+      <a class="btn" id="roblox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453 1.414-5.273Z"/></svg>Ver mi perfil de Roblox</a>
+    </nav>
+  </section>
+  <section>
+    <div id="game">
+      <canvas id="cv"></canvas>
+      <div id="hud"><span id="left"></span><span id="time"></span></div>
+      <div id="ov"></div>
+      <div id="joy"><i></i></div>
+      <div id="mira"></div><div id="pista" hidden>Hacé clic para apuntar (Esc suelta el mouse)</div>
+      <button class="mb" id="sal">Saltar</button><button class="mb" id="sld">Deslizar</button><button class="mb" id="fue">Disparar</button>
+    </div>
+    <div class="rank">
+      <h2>Ranking mundial</h2><small id="rsub"></small>
+      <div class="chips" id="cModo"></div><div class="chips" id="cPer"></div>
+      <div id="rangos"></div>
+      <ol id="rlist"></ol>
+    </div>
+  </section>
+  <section class="consejos">
+    <h2>Consejos para mejorar en Rivals</h2>
+    <p>Aunque no soy un pro player, algunos consejos que te pueden ayudar a mejorar en Rivals son:</p>
+    <ul class="tips">
+      <li><b>Elegí una sensibilidad y mantenela</b><span>Cambiarla todo el tiempo te impide desarrollar memoria muscular. Probá hasta encontrar una que te permita girar rápido y apuntar con precisión, y quedate con ella.</span></li>
+      <li><b>Mantené la mira a la altura de la cabeza</b><span>Aunque no haya nadie a la vista, llevá la mira donde va a aparecer un rival. Así apuntás menos al reaccionar y acertás más.</span></li>
+      <li><b>Dominá pocas armas</b><span>Es mejor conocer a fondo dos o tres armas, con su alcance y su ritmo de disparo, que usar una distinta en cada partida.</span></li>
+      <li><b>Recargá siempre a cubierto</b><span>Quedarte sin balas a la vista de un rival es una derrota casi segura. Recargá detrás de una pared o después de ganar una pelea.</span></li>
+      <li><b>Aprendete los mapas</b><span>Conocé los ángulos, los escondites y las rutas más rápidas. Saber por dónde va a venir el rival te da ventaja antes del primer disparo.</span></li>
+      <li><b>Movete de forma impredecible</b><span>Si caminás en línea recta, sos fácil de apuntar. Cambiá de dirección, saltá y variá el ritmo para que te cueste acertarte.</span></li>
+      <li><b>Controlá tus disparos</b><span>Disparar sin parar solo gasta munición. Apuntá primero y disparás en ráfagas cortas, adaptadas a la distancia de la pelea.</span></li>
+      <li><b>Calentá antes de jugar en serio</b><span>Dedicá unos minutos a practicar puntería antes de tus partidas. Empezar con las manos frías suele significar perder las primeras peleas.</span></li>
+      <li><b>Cuidá tus FPS y tu conexión</b><span>Bajá los gráficos si tu dispositivo se traba y usá una conexión estable. Con FPS bajos o ping alto, hasta una buena puntería falla.</span></li>
+      <li><b>Aprendé de tus derrotas y descansá</b><span>Pensá por qué perdiste cada pelea y corregí una sola cosa por vez. Si te frustrás, hacé una pausa: jugar enojado empeora tu nivel.</span></li>
+    </ul>
+  </section>
+  <footer>Proyecto de fan hecho por N4UJ. No está afiliado ni respaldado por Roblox ni por Rivals.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+// ===== CAMBIÁ SOLO ESTO =====
+const YO = {
+  nick: "N4UJ",
+  bio: "Juego Rivals para divertirme y subo videos a YouTube.",
+  roblox: "https://www.roblox.com/es/users/10393305803/profile",
+  youtube: "https://www.youtube.com/@N4UJ-yt",
+  // URL de tu Firebase Realtime Database, sin "/" al final.
+  ranking: "https://n4uj-ranking-default-rtdb.firebaseio.com"
+};
+// ============================
+const $ = id => document.getElementById(id);
+const store = { get(k){ try{ return localStorage.getItem(k) }catch{ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch{} } };
+$("nick").textContent = YO.nick; $("bio").textContent = YO.bio; $("roblox").href = YO.roblox; $("yt").href = YO.youtube;
+
+// ---------- 3D ----------
+const T = THREE, cv = $("cv"), wrap = $("game"), tactil = matchMedia("(pointer:coarse)").matches;
+const R = new T.WebGLRenderer({canvas:cv, antialias:true}); R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding = T.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const S = new T.Scene(); S.fog = new T.Fog(0xb9cde2,70,200);
+const C = new T.PerspectiveCamera(72,1,.1,400); C.rotation.order="YXZ";
+function lienzo(w,h,fn){ const c=document.createElement("canvas"); c.width=w; c.height=h; fn(c.getContext("2d"),w,h); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t }
+const cielo = lienzo(1024,512,(g,w,h)=>{
+  const d=g.createLinearGradient(0,0,0,h); d.addColorStop(0,"#35639f"); d.addColorStop(.5,"#7ea3cc"); d.addColorStop(1,"#b9cde2"); g.fillStyle=d; g.fillRect(0,0,w,h);
+  for(let i=0;i<22;i++){ const x=Math.random()*w, y=110+Math.random()*190;
+    for(let j=0;j<9;j++){ const cx=x+j*30-120, cy=y+Math.random()*40, r=45+Math.random()*60, rg=g.createRadialGradient(cx,cy,0,cx,cy,r); rg.addColorStop(0,"rgba(235,240,248,.5)"); rg.addColorStop(1,"rgba(235,240,248,0)"); g.fillStyle=rg; g.fillRect(cx-r,cy-r,r*2,r*2) } }
+});
+S.add(new T.Mesh(new T.SphereGeometry(190,32,16), new T.MeshBasicMaterial({map:cielo, side:T.BackSide, fog:false})));
+const baldosa = lienzo(256,256,(g,w)=>{
+  g.fillStyle="#b4b9c6"; g.fillRect(0,0,w,w);
+  g.strokeStyle="#8c93a6"; g.lineWidth=6; g.strokeRect(3,3,w-6,w-6);
+  g.strokeStyle="#c8ccd6"; g.lineWidth=3; g.strokeRect(8,8,w-16,w-16);
+  g.strokeStyle="#6d758b"; g.lineWidth=3; for(const x of [0,w]) for(const y of [0,w]){ g.beginPath(); g.moveTo(x-14,y); g.lineTo(x+14,y); g.moveTo(x,y-14); g.lineTo(x,y+14); g.stroke() }
+});
+baldosa.wrapS = baldosa.wrapT = T.RepeatWrapping; baldosa.anisotropy = 4;
+const matB = new T.MeshStandardMaterial({map:baldosa, roughness:.95, metalness:0});
+const BOX=[], WALLS=[];
+function caja(w,h,d,x,y,z){
+  const geo=new T.BoxGeometry(w,h,d), uv=geo.attributes.uv, dim=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
+  for(let f=0;f<6;f++) for(let i=0;i<4;i++){ const k=f*4+i; uv.setXY(k, uv.getX(k)*dim[f][0]/1.6, uv.getY(k)*dim[f][1]/1.6) }
+  const m=new T.Mesh(geo,matB); m.position.set(x,y,z); m.castShadow=m.receiveShadow=true; S.add(m);
+  BOX.push([x-w/2,x+w/2,y-h/2,y+h/2,z-d/2,z+d/2]); WALLS.push(m);
+}
+// mapa grande: plataforma principal, bloques elevados, pilares, muros y vigas
+const SPOTS = [[-20,0,-4],[18,0,-8],[-8,0,-14],[10,0,-20],[-24,0,-24],[24,0,-26],[0,0,-31],[-14,0,-38],[14,0,-40],[0,0,-8],[-27,0,8],[27,0,8],[-28,2,-14],[28,3,-18],[-8,2.5,-33]];
+caja(70,1,76,0,-.5,-8);
+caja(6,2,6,-28,1,-14); caja(6,3,6,28,1.5,-18); caja(6,2.5,6,-8,1.25,-33);
+let sd=11; const rd=()=>(sd=sd*16807%2147483647)/2147483647;
+for(let i=0,n=0;n<70&&i<900;i++){
+  const t=rd(); let w,h,d;
+  if(t<.34){ w=d=2+rd()*2; h=8+rd()*14 } else if(t<.7){ w=4+rd()*6; d=1.5+rd()*1.5; h=3+rd()*3; if(rd()<.5)[w,d]=[d,w] } else { w=d=3+rd()*3; h=1.5+rd()*2.5 }
+  const x=-32+rd()*64, z=-43+rd()*52;
+  if(SPOTS.some(s=>Math.hypot(s[0]-x,s[2]-z)<Math.max(w,d)/2+7)) continue;
+  caja(w,h,d,x,h/2,z); n++;
+}
+caja(30,1.2,2.5,-10,16,-28); caja(2.5,1.2,30,22,19,-24); caja(24,1.2,2.5,10,13,-2); caja(2.5,1.2,22,-24,17,-10);
+const cable = new T.LineBasicMaterial({color:0x14161a});
+for(const [a,b] of [[[-30,24,-14],[30,30,-24]],[[30,28,-24],[-20,14,-36]],[[-30,22,-14],[0,46,-70]],[[30,26,-24],[70,8,-10]],[[-20,14,-36],[-70,6,-8]],[[-34,20,0],[34,26,0]]])
+  S.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(...a),new T.Vector3(...b)]),cable));
+S.add(new T.HemisphereLight(0xdfe8f5,0x8c97ad,.62));
+const sun = new T.DirectionalLight(0xfff4e6,.78); sun.position.set(-25,55,30); sun.castShadow=true; sun.shadow.mapSize.set(tactil?1024:2048,tactil?1024:2048);
+Object.assign(sun.shadow.camera,{left:-62,right:62,top:62,bottom:-62,far:180}); S.add(sun);
+function size(){ const w=wrap.clientWidth,h=wrap.clientHeight; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix() }
+new ResizeObserver(size).observe(wrap); size();
+
+// jugador en primera persona
+const SPAWN={x:0,y:0,z:24};
+const P={...SPAWN,vy:0,gr:false,sl:0,cd:0,sd:[0,0],eye:4.6};
+const choca=(x,y,z)=>BOX.some(b=>x+.8>b[0]&&x-.8<b[1]&&y<b[3]-.01&&y+5>b[2]+.01&&z+.8>b[4]&&z-.8<b[5]);
+
+// muñecos: modelo scene.gltf con su textura roja, mas cajas invisibles para detectar los tiros
+const PROX = [["head",[1.2,1.2,1.2],[0,4.55,0],15],["torso",[2,2,1],[0,3,0],12],["armL",[1,2,1],[-1.5,3,0],12],["armR",[1,2,1],[1.5,3,0],12],["legL",[1,2,1],[-.5,1,0],12],["legR",[1,2,1],[.5,1,0],12]];
+let dummies = [];
+const cargador = new T.GLTFLoader();
+function cargarUno(){
+  return new Promise((ok,fallo)=>cargador.load("scene.gltf", gltf=>{
+    const m=gltf.scene; m.updateMatrixWorld(true);
+    let sk, tex; m.traverse(o=>{ if(o.isSkinnedMesh) sk=sk||o; if(o.isMesh&&o.material.map) tex=o.material.map });
+    const bb=new T.Box3(), p=new T.Vector3(); sk.skeleton.bones.forEach(b=>bb.expandByPoint(b.getWorldPosition(p)));
+    const k=5/(bb.max.y-bb.min.y), c=bb.getCenter(new T.Vector3());
+    m.scale.setScalar(k); m.position.set(-c.x*k,-bb.min.y*k,-c.z*k);
+    m.traverse(o=>{ if(o.isMesh){ o.material.map=tex; o.material.color.set(0xffffff); o.material.needsUpdate=true; o.castShadow=true; o.frustumCulled=false } });
+    const g=new T.Group(); g.add(m); g.userData={hp:100,alive:false,t:0,model:m,prox:[]}; g.visible=false;
+    for(const [n,s,pos,d] of PROX){ const h=new T.Mesh(new T.BoxGeometry(...s)); h.position.set(...pos); h.visible=false; h.userData={g,n,d}; g.add(h); g.userData.prox.push(h) }
+    S.add(g); ok(g);
+  }, undefined, fallo));
+}
+const cargarMunecos = () => Promise.all([0,1,2,3,4].map(cargarUno)).then(l=>dummies=l);
+function aparecer(){
+  const g=dummies.find(d=>!d.userData.alive&&!d.visible); if(!g) return false;
+  const lejos=SPOTS.filter(s=>Math.hypot(s[0]-P.x,s[2]-P.z)>16 && !dummies.some(d=>d.userData.alive&&Math.hypot(d.position.x-s[0],d.position.z-s[2])<8));
+  const lista=lejos.length?lejos:SPOTS, s=lista[Math.floor(Math.random()*lista.length)];
+  Object.assign(g.userData,{hp:100,alive:true,t:0}); g.visible=true; g.scale.setScalar(1);
+  g.position.set(s[0],s[1],s[2]); g.lookAt(P.x,s[1],P.z); spawned++; return true;
+}
+
+// ---------- juego ----------
+const MODOS={clasico:{n:"Clásico",total:10,tiempo:120,max:3,gap:3.5},contra:{n:"Contrarreloj",tiempo:60,max:3,gap:2.2}};
+let modo="clasico", estado="idle", t0=0, kills=0, spawned=0, heads=0, tiros=0, aciertos=0, score=0, yaw=0, pitch=0, ultSpawn=0, ultTiro=0;
+function overlay(html){ $("ov").hidden=false; $("ov").innerHTML=html }
+function inicio(){
+  overlay(`<h2>Práctica de puntería</h2><p>Cabeza: 15 de daño. Cuerpo: 12. Los muñecos aparecen de a poco.<br>PC: WASD moverte, espacio saltar, Shift deslizar, clic disparar.<br>Celular: joystick y botones.</p>
+    <button class="p" id="m1">Clásico: eliminá 10 muñecos (máx. 120 s)</button><button class="p" id="m2">Contrarreloj: 60 segundos</button>`);
+  $("m1").onclick=()=>empezar("clasico"); $("m2").onclick=()=>empezar("contra");
+}
+function empezar(m){
+  modo=m||modo; for(const g of dummies){ g.userData.alive=false; g.visible=false }
+  kills=spawned=heads=tiros=aciertos=0; yaw=0; pitch=0; ultSpawn=-1e9; Object.assign(P,SPAWN,{vy:0,sl:0,cd:0,eye:4.6});
+  t0=performance.now(); estado="play"; wrap.classList.add("jugando"); $("ov").hidden=true;
+  if(!tactil&&cv.requestPointerLock) cv.requestPointerLock(); hud();
+}
+function hud(){
+  const M=MODOS[modo], seg=(performance.now()-t0)/1000;
+  $("left").textContent = modo==="clasico" ? "Muñecos "+kills+"/"+M.total : "Eliminados "+kills;
+  $("time").textContent = estado!=="play" ? "" : modo==="clasico" ? seg.toFixed(1)+" s" : Math.max(0,M.tiempo-seg).toFixed(1)+" s";
+}
+function fin(){
+  estado="end"; wrap.classList.remove("jugando"); document.exitPointerLock&&document.exitPointerLock(); tiroMouse=tiroMovil=false;
+  const seg=(performance.now()-t0)/1000, acc=tiros?aciertos/tiros:0;
+  score = modo==="clasico"
+    ? kills*400 + heads*30 + Math.round(acc*2000) + Math.max(0,Math.round(2400-Math.max(0,seg-45)*40))
+    : kills*700 + heads*30 + Math.round(acc*1500);
+  score = Math.min(score,12900);
+  overlay(`<h2>${score} pts</h2><p class="rg">${icono(rango(score))}${rango(score).n}</p>
+    <p>${MODOS[modo].n}: ${kills} eliminados · ${heads} a la cabeza · ${Math.round(acc*100)}% de precisión${modo==="clasico"?" · "+seg.toFixed(1)+" s":""}</p>
+    <input id="nom" maxlength="12" placeholder="Tu nombre" value="${(store.get("n4uj-nom")||"").replace(/[^\w ._-]/g,"")}">
+    <button class="p" id="sv">Guardar en el ranking</button><button id="otra">Jugar de nuevo</button><button id="cam">Cambiar de modo</button>`);
+  $("otra").onclick=()=>empezar(modo); $("cam").onclick=inicio;
+  $("sv").onclick = async () => {
+    const nombre = ($("nom").value.trim()||"Anónimo").slice(0,12); store.set("n4uj-nom",nombre);
+    $("sv").disabled=true; $("sv").textContent="Guardando...";
+    await guardar(nombre,score); vM=modo; await ranking(); chips(); $("sv").textContent="Guardado";
+  };
+}
+const hm = ()=>{ const r=wrap.getBoundingClientRect(), h=document.createElement("span"); h.className="hm"; h.style.left=(r.left+r.width/2)+"px"; h.style.top=(r.top+r.height/2)+"px"; document.body.append(h); setTimeout(()=>h.remove(),400) };
+function numero(punto,txt,col){
+  const v=punto.clone().project(C), e=document.createElement("span");
+  e.className="num"; e.textContent=txt; e.style.color=col;
+  e.style.left=((v.x*.5+.5)*wrap.clientWidth+16)+"px"; e.style.top=((-v.y*.5+.5)*wrap.clientHeight-14)+"px";
+  wrap.append(e); setTimeout(()=>e.remove(),800);
+}
+const ray = new T.Raycaster(), centro = new T.Vector2(0,0);
+function disparar(){
+  tiros++; ray.setFromCamera(centro,C);
+  const hit = ray.intersectObjects(dummies.filter(d=>d.userData.alive).flatMap(d=>d.userData.prox))[0];
+  if(!hit) return;
+  const pared=ray.intersectObjects(WALLS)[0]; if(pared&&pared.distance<hit.distance) return;
+  const {g,n,d}=hit.object.userData, brillo=h=>g.userData.model.traverse(o=>{ if(o.isMesh) o.material.emissive.setHex(h) });
+  aciertos++; hm(); brillo(0x777777); setTimeout(()=>brillo(0),70);
+  numero(hit.point,"-"+d,n==="head"?"#ff2d2d":"#000");
+  if(n==="head") heads++;
+  g.userData.hp-=d;
+  if(g.userData.hp<=0){ g.userData.alive=false; kills++; hud(); if(modo==="clasico"&&kills>=MODOS.clasico.total) fin() }
+}
+
+// controles: mouse bloqueado (PC) o arrastrar (celular)
+let down=null, tiroMouse=false, tiroMovil=false;
+cv.addEventListener("pointerdown",e=>{
+  if(estado!=="play") return;
+  if(e.pointerType==="mouse"){ if(document.pointerLockElement!==cv) cv.requestPointerLock(); else tiroMouse=true; return }
+  down={x:e.clientX,y:e.clientY}; cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener("pointermove",e=>{
+  if(!down||e.pointerType==="mouse") return;
+  yaw-=(e.clientX-down.x)*.005; pitch=Math.max(-1.4,Math.min(1.4,pitch-(e.clientY-down.y)*.005)); down.x=e.clientX; down.y=e.clientY;
+});
+cv.addEventListener("pointerup",()=>{ down=null; tiroMouse=false });
+cv.addEventListener("pointercancel",()=>{ down=null; tiroMouse=false });
+document.addEventListener("mousemove",e=>{ if(document.pointerLockElement===cv&&estado==="play"){ yaw-=e.movementX*.0022; pitch=Math.max(-1.4,Math.min(1.4,pitch-e.movementY*.0022)) } });
+let teclas={}, saltoMovil=false, slideMovil=false; const joy={x:0,y:0};
+addEventListener("keydown",e=>{ if(e.target.tagName==="INPUT") return; teclas[e.code]=true; if(estado==="play"&&(e.code==="Space"||e.code.startsWith("Arrow"))) e.preventDefault() });
+addEventListener("keyup",e=>{ teclas[e.code]=false }); addEventListener("blur",()=>{ teclas={}; tiroMouse=false });
+function boton(id,on,off){ const b=$(id); b.onpointerdown=e=>{ e.preventDefault(); on() }; b.onpointerup=b.onpointercancel=b.onpointerleave=off }
+boton("sal",()=>saltoMovil=true,()=>saltoMovil=false); boton("sld",()=>slideMovil=true,()=>slideMovil=false); boton("fue",()=>tiroMovil=true,()=>tiroMovil=false);
+const jel=$("joy"), stick=jel.firstElementChild; let jid=null;
+function jmove(e){ const r=jel.getBoundingClientRect(); let dx=e.clientX-(r.left+56), dy=e.clientY-(r.top+56); const m=Math.hypot(dx,dy), l=Math.min(m,34); if(m>0){dx*=l/m; dy*=l/m} stick.style.transform=`translate(${dx}px,${dy}px)`; joy.x=dx/34; joy.y=-dy/34 }
+jel.addEventListener("pointerdown",e=>{ jid=e.pointerId; jel.setPointerCapture(jid); jmove(e) });
+jel.addEventListener("pointermove",e=>{ if(e.pointerId===jid) jmove(e) });
+const jfin=e=>{ if(e.pointerId===jid){ jid=null; joy.x=joy.y=0; stick.style.transform="" } };
+jel.addEventListener("pointerup",jfin); jel.addEventListener("pointercancel",jfin);
+
+function fisica(dt){
+  P.cd=Math.max(0,P.cd-dt);
+  let f=(teclas.KeyW||teclas.ArrowUp?1:0)-(teclas.KeyS||teclas.ArrowDown?1:0)+joy.y, s=(teclas.KeyD||teclas.ArrowRight?1:0)-(teclas.KeyA||teclas.ArrowLeft?1:0)+joy.x;
+  const m=Math.hypot(f,s); if(m>1){f/=m;s/=m}
+  const sn=Math.sin(yaw), cs=Math.cos(yaw); let dx=-sn*f+cs*s, dz=-cs*f-sn*s, v=11;
+  if((teclas.ShiftLeft||teclas.ShiftRight||teclas.KeyC||slideMovil)&&P.gr&&P.sl<=0&&P.cd<=0){
+    P.sl=.7; P.cd=1.2; let ax=dx, az=dz; if(Math.hypot(ax,az)<.1){ ax=-sn; az=-cs } const l=Math.hypot(ax,az); P.sd=[ax/l,az/l];
+  }
+  if(P.sl>0){ P.sl-=dt; dx=P.sd[0]; dz=P.sd[1]; v=9+9*Math.max(0,P.sl)/.7 }
+  dx*=v*dt; dz*=v*dt;
+  if(dx&&!choca(P.x+dx,P.y,P.z)) P.x+=dx;
+  if(dz&&!choca(P.x,P.y,P.z+dz)) P.z+=dz;
+  if((teclas.Space||saltoMovil)&&P.gr){ P.vy=17; P.gr=false }
+  P.vy-=38*dt; const ny=P.y+P.vy*dt;
+  if(choca(P.x,ny,P.z)){
+    const o=BOX.filter(b=>P.x+.8>b[0]&&P.x-.8<b[1]&&P.z+.8>b[4]&&P.z-.8<b[5]&&ny<b[3]-.01&&ny+5>b[2]+.01);
+    if(P.vy<0){ P.y=Math.max(...o.map(b=>b[3])); P.gr=true } else P.y=Math.min(...o.map(b=>b[2]))-5;
+    P.vy=0;
+  } else { P.y=ny; P.gr=false }
+  if(P.y<-30) Object.assign(P,SPAWN,{vy:0});
+  P.eye+=((P.sl>0?2.4:4.6)-P.eye)*Math.min(1,dt*14);
+}
+let last=performance.now();
+(function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min((now-last)/1000,.05); last=now;
+  if(estado==="play"){
+    fisica(dt); hud();
+    const M=MODOS[modo];
+    if(now-ultSpawn>M.gap*1000 && dummies.filter(d=>d.userData.alive).length<M.max && (modo==="contra"||spawned<M.total) && aparecer()) ultSpawn=now;
+    if((tiroMouse||tiroMovil)&&now-ultTiro>150){ ultTiro=now; disparar() }
+    if((now-t0)/1000>=M.tiempo) fin();
+  }
+  $("pista").hidden = !(estado==="play"&&!tactil&&document.pointerLockElement!==cv);
+  C.position.set(P.x,P.y+P.eye,P.z); C.rotation.set(pitch,yaw,0);
+  for(const g of dummies){ if(!g.userData.alive&&g.visible){ g.userData.t+=dt*3; g.scale.setScalar(Math.max(0,1-g.userData.t)); if(g.userData.t>=1) g.visible=false } }
+  R.render(S,C);
+})(last);
+
+// ---------- rangos ----------
+const RANGOS=[{n:"Bronce",min:0,c:"#c9854a"},{n:"Plata",min:4500,c:"#c9d0dc"},{n:"Oro",min:6500,c:"#ffc83d"},{n:"Platino",min:8000,c:"#4fe3d0"},{n:"Diamante",min:9500,c:"#5ab8ff"}];
+const rango=p=>RANGOS.filter(r=>p>=r.min).pop();
+function icono(r){
+  const k=RANGOS.indexOf(r)+1, y0=14-((k-1)*2.8+3)/2;
+  let ch=""; for(let i=0;i<k;i++){ const y=y0+i*2.8; ch+=`<path d="M7 ${y} L12 ${y+3} L17 ${y}" fill="none" stroke="${r.c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` }
+  return `<svg class="ic" viewBox="0 0 24 28" aria-label="${r.n}"><path d="M12 1.5 22 5.5V14c0 5.5-4.5 10-10 12.5C6.5 24 2 19.5 2 14V5.5Z" fill="${r.c}" fill-opacity=".16" stroke="${r.c}" stroke-width="2" stroke-linejoin="round"/>${ch}</svg>`;
+}
+$("rangos").innerHTML=RANGOS.map(r=>`<span>${icono(r)}${r.n} ${r.min}+</span>`).join("");
+// ---------- ranking por categorías ----------
+let todos=[], vM="clasico", vP="hist";
+const LMODOS=[["clasico","Clásico"],["contra","Contrarreloj"]], LPER=[["dia","Hoy"],["sem","Semana"],["mes","Mes"],["hist","Siempre"]];
+function chips(){
+  const mk=(el,lista,get,set)=>el.replaceChildren(...lista.map(([k,n])=>{ const b=document.createElement("button"); b.className="chip"; b.textContent=n; b.setAttribute("aria-pressed",get()===k); b.onclick=()=>{ set(k); chips(); pintar() }; return b }));
+  mk($("cModo"),LMODOS,()=>vM,k=>vM=k); mk($("cPer"),LPER,()=>vP,k=>vP=k);
+}
+async function guardar(nombre,pts){
+  const e={name:nombre,score:pts,mode:modo,ts:Date.now()};
+  try{
+    if(YO.ranking) await fetch(YO.ranking+"/scores.json",{method:"POST",body:JSON.stringify(e)});
+    else { const l=JSON.parse(store.get("n4uj-rank2")||"[]"); l.push(e); store.set("n4uj-rank2",JSON.stringify(l)) }
+  }catch{}
+}
+async function ranking(){
+  try{
+    if(YO.ranking){ const r=await fetch(YO.ranking+'/scores.json?orderBy="score"&limitToLast=300'); todos=Object.values(await r.json()||{}) }
+    else todos=JSON.parse(store.get("n4uj-rank2")||"[]");
+  }catch{ todos=[] }
+  pintar();
+}
+function pintar(){
+  const lim={dia:864e5,sem:6048e5,mes:2592e6,hist:Infinity}[vP], ahora=Date.now();
+  const l=todos.filter(e=>e.mode===vM&&(lim===Infinity||ahora-(Number(e.ts)||0)<lim)).sort((a,b)=>b.score-a.score).slice(0,10);
+  $("rsub").textContent = "Top 10 · "+LMODOS.find(m=>m[0]===vM)[1]+" · "+LPER.find(p=>p[0]===vP)[1];
+  $("rlist").replaceChildren(...l.map(e=>{ const li=document.createElement("li"), pt=Number(e.score)||0, n=document.createElement("span"); n.textContent=String(e.name).slice(0,12); li.insertAdjacentHTML("beforeend",icono(rango(pt))); li.append(n,Object.assign(document.createElement("b"),{textContent:pt})); return li }));
+  if(!l.length) $("rlist").innerHTML='<li style="color:var(--soft)">Todavía no hay puntajes en esta categoría.</li>';
+}
+chips();
+overlay("<h2>Cargando...</h2>");
+cargarMunecos().then(inicio).catch(()=>overlay("<h2>Falta el modelo</h2><p>Subí scene.gltf, scene.bin y Head1Mtl_baseColor.png junto al index.html.</p>"));
+ranking();
+</script>
+</body>
+</html>
